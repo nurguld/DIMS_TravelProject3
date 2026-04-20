@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<div class="modal fade" id="updateModal" tabindex="-1" aria-labelledby="updateModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form th:action="@{/bus/update}" th:object="${bus}" method="post">
+                <div class="modal-header bg-warning">
+                    <h5 class="modal-title fw-bold" id="updateModalLabel"><i class="bi bi-pencil-square"></i> Update Bus</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" th:field="*{id}">
+
+                    <div class="mb-3">
+                        <label for="update-agency" class="form-label fw-bold">Agency</label>
+                        <input type="text" class="form-control" id="update-agency" th:field="*{agency}" maxlength="16" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="update-origin" class="form-label fw-bold">Origin</label>
+                        <input type="text" class="form-control" id="update-origin" th:field="*{origin}" maxlength="16" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="update-destination" class="form-label fw-bold">Destination</label>
+                        <input type="text" class="form-control" id="update-destination" th:field="*{destination}" maxlength="16" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-warning fw-bold"><i class="bi bi-save"></i> Update</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</html>

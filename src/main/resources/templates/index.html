@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TravelPro - Home</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" th:href="@{/css/site.css}">
+
+    <style>
+        :root {
+            --slate-dark: #212529;
+            --slate-light: #343a40;
+            --amber-accent: #d35400;
+            --amber-hover: #e67e22;
+            --bg-color: #f8f9fa;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .site-header {
+            background-color: white;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+        }
+
+        .site-header .navbar-brand {
+            color: var(--slate-dark);
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .site-header .nav-link {
+            color: var(--slate-light);
+            font-weight: 600;
+        }
+
+        .site-header .nav-link:hover {
+            color: var(--amber-accent);
+        }
+
+        .hero-section {
+            background-color: var(--slate-dark);
+            background-image: none !important;
+            color: white;
+            border-bottom: 4px solid var(--amber-accent);
+            padding: 5rem 2rem;
+            border-radius: 0 0 1rem 1rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 420px;
+            border-radius: 18px;
+            border: 3px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.28);
+            object-fit: cover;
+        }
+
+        .hero-title {
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .accent-text {
+            color: var(--amber-accent);
+        }
+
+        .custom-btn {
+            background-color: var(--amber-accent);
+            color: white;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .custom-btn:hover {
+            background-color: var(--amber-hover);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(211, 84, 0, 0.3);
+        }
+
+        .custom-btn-outline {
+            color: var(--slate-light);
+            border: 2px solid var(--slate-light);
+            background: transparent;
+            transition: all 0.3s ease;
+        }
+
+        .custom-btn-outline:hover {
+            background-color: var(--slate-light);
+            color: white;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+<header class="site-header">
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" th:href="@{/}">TravelPro</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <div class="navbar-nav align-items-lg-center gap-lg-4 ms-auto">
+                    <div sec:authorize="isAuthenticated()" class="d-flex flex-column flex-lg-row gap-lg-4">
+                        <a th:href="@{/passenger/all}" class="nav-link">Passenger</a>
+                        <a th:href="@{/bus/all}" class="nav-link">Bus</a>
+                        <a th:href="@{/travel/all}" class="nav-link">Booking</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<div class="hero-section">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7 text-center text-lg-start">
+                <h1 class="display-4 hero-title">Travel<span class="accent-text">Pro</span></h1>
+                <p class="lead text-light opacity-75">Your Complete Bus Ticket Booking System</p>
+
+                <div sec:authorize="!isAuthenticated()" class="mt-4 d-flex gap-3 justify-content-center justify-content-lg-start flex-wrap">
+                    <a class="btn custom-btn btn-lg px-5 rounded-pill fw-bold" th:href="@{/login}" role="button">
+                        <i class="bi bi-box-arrow-in-right me-2"></i> Log In
+                    </a>
+                    <a class="btn btn-light btn-lg px-5 rounded-pill fw-bold" th:href="@{/register}" role="button">
+                        <i class="bi bi-person-plus me-2"></i> Register
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-5 text-center">
+                <img th:src="@{/images/index-hero.png}" alt="Bus road hero" class="hero-image">
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

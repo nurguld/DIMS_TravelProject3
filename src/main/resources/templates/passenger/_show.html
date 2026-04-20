@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<div class="modal fade" id="detailsModal" tabindex="-1" aria-labelledby="detailsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content border-info border-2">
+
+            <div class="modal-header bg-info text-white">
+                <h5 class="modal-title" id="detailsModalLabel">Passenger Details</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body text-center p-4">
+                <img th:src="@{'/images/' + ${#strings.isEmpty(passenger.imageUrl) ? 'nophoto.jpg' : passenger.imageUrl}}"
+                     class="rounded-circle shadow mb-3 border border-3 border-info"
+                     width="120" height="120"
+                     style="object-fit: cover;">
+
+                <h4 th:text="${passenger.name}" class="fw-bold mt-2"></h4>
+                <p class="text-muted mb-1" th:text="${passenger.address}"></p>
+                <p class="text-muted mb-1" th:text="${passenger.telephone}"></p>
+
+                <div class="badge bg-secondary mt-2">
+                    ID: <span th:text="${passenger.id}"></span>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-info" data-bs-dismiss="modal">
+                    Close
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+</html>

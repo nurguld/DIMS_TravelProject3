@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<div class="modal fade" id="detailsModal" tabindex="-1" aria-labelledby="detailsModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content border-info border-2">
+            <div class="modal-header bg-info text-white">
+                <h5 class="modal-title" id="detailsModalLabel"><i class="bi bi-bus-front"></i> Bus Details</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4 text-center">
+                <h4 th:text="${bus.agency}" class="fw-bold mt-2"></h4>
+                <p class="text-muted mb-1 fs-5">
+                    <span th:text="${bus.origin}"></span>
+                    <i class="bi bi-arrow-right mx-2"></i>
+                    <span th:text="${bus.destination}"></span>
+                </p>
+                <div class="badge bg-secondary mt-2">Bus ID: <span th:text="${bus.id}"></span></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-info" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+</html>

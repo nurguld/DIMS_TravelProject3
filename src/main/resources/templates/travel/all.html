@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+    <link rel="stylesheet" th:href="@{/css/site.css}">
+    <title>All Travels</title>
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4 shadow">
+    <div class="container-fluid">
+        <a class="navbar-brand fw-bold" th:href="@{/}">TravelPro</a>
+        <div class="navbar-nav me-auto">
+            <a class="nav-link" th:href="@{/passenger/all}">Passengers</a>
+            <a class="nav-link" th:href="@{/bus/all}">Buses</a>
+            <a class="nav-link active" th:href="@{/travel/all}">Bookings</a>
+        </div>
+        <div class="ms-auto text-white">
+            Hello, <span sec:authentication="name" class="fw-bold me-3"></span>
+            <form th:action="@{/logout}" method="post" class="d-inline">
+                <button type="submit" class="btn btn-sm btn-outline-light">Logout</button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <div id="modal-tag"></div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-white align-items-center d-flex">
+            <h4 class="mb-0">Travel Management</h4>
+            <button sec:authorize="hasRole('ADMIN')" type="button" onclick="addTravel()" class="ms-auto btn btn-md btn-outline-primary">
+                <i class="bi bi-plus-circle"></i> Add Booking
+            </button>
+        </div>
+        <div class="card-body p-0">
+            <table class="table table-striped table-hover mb-0">
+                <thead class="table-light">
+                <tr>
+                    <th class="ps-4">ID</th>
+                    <th>PASSENGER</th>
+                    <th>BUS</th>
+                    <th>DATE</th>
+                    <th>TIME</th>
+                    <th>SEAT</th>
+                    <th>PRICE</th>
+                    <th class="text-end pe-4">OPERATIONS</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="t : ${travels}">
+                    <td class="align-middle ps-4" th:text="${t.id}"></td>
+                    <td class="align-middle" th:text="${t.passengerDTO != null ? t.passengerDTO.name : 'N/A'}"></td>
+                    <td class="align-middle" th:text="${t.busDTO != null ? t.busDTO.agency : 'N/A'}"></td>
+                    <td class="align-middle" th:text="${t.date != null ? #temporals.format(t.date, 'dd/MM/yyyy') : '-'}"></td>
+                    <td class="align-middle" th:text="${t.time != null ? #temporals.format(t.time, 'HH:mm') : '-'}"></td>
+                    <td class="align-middle" th:text="${t.seat}"></td>
+                    <td class="align-middle" th:text="${t.price}"></td>
+                    <td class="text-end pe-4 align-middle">
+                        <a href="#" th:onclick="'javascript:Details(' + ${t.id} + ');'" class="btn btn-sm btn-info text-white">
+                            <i class="bi bi-info-circle"></i> View
+                        </a>
+                        <span sec:authorize="hasRole('ADMIN')">
+                            <a href="#" th:onclick="'javascript:Update(' + ${t.id} + ');'" class="btn btn-sm btn-warning text-dark">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <a href="#" th:onclick="'javascript:Delete(' + ${t.id} + ');'" class="btn btn-sm btn-danger">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </span>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(travels)}">
+                    <td colspan="8" class="text-center py-4 text-muted">No bookings available.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"></script>
+<script>
+    function handleAccessDenied(xhr) {
+        if (xhr && xhr.status === 403) {
+            window.location = '/access-denied';
+            return true;
+        }
+        return false;
+    }
+
+    function showModalContent(data) {
+        $('#modal-tag').html(data);
+        const modalElement = document.querySelector('#modal-tag .modal');
+        if (modalElement) {
+            bootstrap.Modal.getOrCreateInstance(modalElement).show();
+        }
+    }
+
+    function addTravel() {
+        $.ajax({
+            url: '/travel/add',
+            type: 'get',
+            success: function (data) {
+                showModalContent(data);
+            },
+            error: function (xhr) {
+                if (handleAccessDenied(xhr)) return;
+                alert("Error loading add booking form");
+            }
+        });
+    }
+
+    function Details(id) {
+        $.ajax({
+            url: '/travel/' + id,
+            type: 'get',
+            success: function (data) {
+                showModalContent(data);
+            },
+            error: function (xhr) {
+                if (handleAccessDenied(xhr)) return;
+                alert("Error loading booking details");
+            }
+        });
+    }
+
+    function Update(id) {
+        $.ajax({
+            url: '/travel/update/' + id,
+            type: 'get',
+            success: function (data) {
+                showModalContent(data);
+            },
+            error: function (xhr) {
+                if (handleAccessDenied(xhr)) return;
+                alert("Error loading update form");
+            }
+        });
+    }
+
+    function Delete(id) {
+        if (confirm("Are you sure you want to delete this booking?")) {
+            $.ajax({
+                url: '/travel/delete/' + id,
+                type: 'delete',
+                success: function () {
+                    location.reload();
+                },
+                error: function (xhr) {
+                    if (handleAccessDenied(xhr)) return;
+                    alert("Error deleting booking");
+                }
+            });
+        }
+    }
+</script>
+</body>
+</html>

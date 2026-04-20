@@ -1,0 +1,168 @@
+:root {
+    --slate-dark: #212529;
+    --slate-light: #343a40;
+    --amber-accent: #d35400;
+    --amber-hover: #e67e22;
+    --bg-color: #f4f6f9;
+    --surface: #ffffff;
+    --border-soft: rgba(0, 0, 0, 0.08);
+    --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+body {
+    background-color: var(--bg-color);
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--slate-dark);
+}
+
+.navbar.navbar-dark.bg-primary,
+.site-header .navbar {
+    background-color: var(--slate-dark) !important;
+    border-bottom: 3px solid var(--amber-accent);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.navbar-brand,
+.navbar-dark .navbar-brand {
+    font-weight: 800;
+    letter-spacing: 0.4px;
+}
+
+.navbar-dark .nav-link,
+.site-header .nav-link {
+    color: rgba(255, 255, 255, 0.78) !important;
+    font-weight: 600;
+}
+
+.navbar-dark .nav-link:hover,
+.navbar-dark .nav-link.active,
+.site-header .nav-link:hover,
+.site-header .nav-link.active {
+    color: #ffffff !important;
+}
+
+.card,
+.login-card,
+.register-card,
+.dashboard-card {
+    border: none;
+    border-radius: 1rem;
+    box-shadow: var(--shadow-soft);
+}
+
+.card-header.bg-primary,
+.card-header.bg-info,
+.modal-header.bg-primary,
+.modal-header.bg-info {
+    background-color: var(--slate-dark) !important;
+    color: #fff !important;
+}
+
+.modal-header.bg-warning {
+    background-color: var(--amber-accent) !important;
+    color: #fff !important;
+}
+
+.card-header.bg-danger {
+    background-color: #842029 !important;
+    color: #fff !important;
+}
+
+.btn-primary,
+.btn-theme,
+.custom-btn {
+    background-color: var(--amber-accent) !important;
+    border-color: var(--amber-accent) !important;
+    color: #fff !important;
+}
+
+.btn-primary:hover,
+.btn-theme:hover,
+.custom-btn:hover {
+    background-color: var(--amber-hover) !important;
+    border-color: var(--amber-hover) !important;
+    color: #fff !important;
+}
+
+.btn-outline-primary,
+.custom-btn-outline {
+    color: var(--slate-light) !important;
+    border-color: var(--slate-light) !important;
+    background: transparent !important;
+}
+
+.btn-outline-primary:hover,
+.custom-btn-outline:hover {
+    background-color: var(--slate-light) !important;
+    border-color: var(--slate-light) !important;
+    color: #fff !important;
+}
+
+.btn-info {
+    background-color: var(--slate-light) !important;
+    border-color: var(--slate-light) !important;
+    color: #fff !important;
+}
+
+.btn-info:hover {
+    background-color: #222b33 !important;
+    border-color: #222b33 !important;
+    color: #fff !important;
+}
+
+.btn-outline-info {
+    color: var(--slate-light) !important;
+    border-color: var(--slate-light) !important;
+}
+
+.btn-outline-info:hover {
+    background-color: var(--slate-light) !important;
+    border-color: var(--slate-light) !important;
+    color: #fff !important;
+}
+
+.btn-warning {
+    background-color: var(--amber-accent) !important;
+    border-color: var(--amber-accent) !important;
+    color: #fff !important;
+}
+
+.btn-warning:hover {
+    background-color: var(--amber-hover) !important;
+    border-color: var(--amber-hover) !important;
+    color: #fff !important;
+}
+
+.table {
+    --bs-table-striped-bg: rgba(44, 62, 80, 0.03);
+    --bs-table-hover-bg: rgba(211, 84, 0, 0.05);
+}
+
+.table-light,
+.table > :not(caption) > * > .table-light {
+    background-color: #eef1f4 !important;
+    color: var(--slate-dark);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--slate-light);
+    box-shadow: 0 0 0 0.25rem rgba(44, 62, 80, 0.16);
+}
+
+.badge.bg-secondary {
+    background-color: var(--slate-light) !important;
+}
+
+.text-primary,
+.accent-text,
+.text-theme {
+    color: var(--amber-accent) !important;
+}
+
+.hero-section {
+    background-color: var(--slate-dark) !important;
+    color: #fff;
+    border-bottom: 4px solid var(--amber-accent);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}

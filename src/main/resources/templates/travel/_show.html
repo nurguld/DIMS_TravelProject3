@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<div class="modal fade" id="detailsModal" tabindex="-1" aria-labelledby="detailsModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content border-info border-2">
+            <div class="modal-header bg-info text-white">
+                <h5 class="modal-title" id="detailsModalLabel"><i class="bi bi-ticket-detailed"></i> Booking Details</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="text-center mb-3">
+                    <div class="badge bg-secondary">ID: <span th:text="${travel.id}"></span></div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-4 fw-bold text-muted">Passenger:</div>
+                    <div class="col-8" th:text="${travel.passengerDTO != null ? travel.passengerDTO.name : 'N/A'}"></div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-4 fw-bold text-muted">Bus:</div>
+                    <div class="col-8" th:text="${travel.busDTO != null ? travel.busDTO.agency : 'N/A'}"></div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-4 fw-bold text-muted">Route:</div>
+                    <div class="col-8" th:text="${travel.busDTO != null ? travel.busDTO.origin + ' -> ' + travel.busDTO.destination : 'N/A'}"></div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-4 fw-bold text-muted">Date:</div>
+                    <div class="col-8" th:text="${travel.date != null ? #temporals.format(travel.date, 'dd/MM/yyyy') : '-'}"></div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-4 fw-bold text-muted">Time:</div>
+                    <div class="col-8" th:text="${travel.time != null ? #temporals.format(travel.time, 'HH:mm') : '-'}"></div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-4 fw-bold text-muted">Seat:</div>
+                    <div class="col-8" th:text="${travel.seat}"></div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-4 fw-bold text-muted">Price:</div>
+                    <div class="col-8" th:text="${travel.price}"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-info" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+</html>
